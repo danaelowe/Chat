@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jenny's Optical Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .bg-jenny { background-color: #b5dee8; }
+        .text-jenny { color: #5a98a8; }
+        .border-jenny { border-color: #b5dee8; }
+        .typing-dot {
+            width: 4px;
+            height: 4px;
+            background-color: #94a3b8;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex items-center justify-center p-4">
+
+    <div id="app-container" class="w-full max-w-2xl bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100 flex flex-col h-[750px]">
+        <!-- Header -->
+        <div class="bg-jenny p-6 text-slate-900 flex-shrink-0">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white p-2 rounded-lg shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#79b5c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-xl tracking-tight text-slate-800">Jenny's Optical Journey</h1>
+                        <p class="text-sm opacity-80 font-medium">Pre-Sale Support Simulation</p>
+                    </div>
+                </div>
+                <div id="turn-indicator" class="hidden text-xs bg-white/50 px-3 py-1 rounded-full font-bold uppercase tracking-wider text-slate-700">
+                    Turn 0/6
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div id="main-content" class="flex-1 overflow-hidden relative">
+            <!-- Intro View -->
+            <div id="view-intro" class="h-full flex flex-col items-center justify-center p-10 text-center space-y-8">
+                <div class="space-y-4 max-w-md">
+                    <div class="bg-[#b5dee8]/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5a98a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-800">Ready to Shop?</h2>
+                    <p class="text-slate-600 leading-relaxed">
+                        Jenny is browsing the site and needs help before she buys. 
+                        Your goal is to use <strong>discovery questions</strong> to understand her lifestyle and help her feel confident in her purchase with customer-friendly descriptive language.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-full text-left">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <h3 class="font-bold text-sm text-[#5a98a8] mb-1 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> Open-Ended
+                        </h3>
+                        <p class="text-xs text-slate-500 italic">"What kind of activities will you be doing most in your new glasses?"</p>
+                        <p class="text-xs mt-2 text-slate-600">Jenny will share details about her work and hobbies.</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+                        <h3 class="font-bold text-sm text-rose-400 mb-1 flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg> Closed-Ended
+                        </h3>
+                        <p class="text-xs text-slate-500 italic">"Do you want the blue light filter?"</p>
+                        <p class="text-xs mt-2 text-slate-600">Jenny will get confused and just say "I don't know."</p>
+                    </div>
+                </div>
+
+                <button onclick="startSimulation()" class="group flex items-center gap-2 bg-jenny hover:bg-[#a2cfda] text-slate-800 font-bold py-4 px-8 rounded-xl transition-all shadow-md hover:shadow-lg active:scale-95">
+                    Start Pre-Sale Chat
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+
+            <!-- Chat View -->
+            <div id="view-chat" class="hidden h-full flex flex-col">
+                <div class="bg-slate-50 px-6 py-2 border-b border-slate-100 flex items-center gap-2 flex-shrink-0">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Pre-Order Help:</span>
+                    <span id="scenario-topic" class="text-xs font-semibold text-slate-600">Selecting Frames</span>
+                </div>
+                
+                <div id="chat-messages" class="flex-1 overflow-y-auto p-6 space-y-6">
+                    <!-- Messages will appear here -->
+                </div>
+
+                <div id="typing-indicator" class="hidden px-6 py-2 mb-2 flex justify-start animate-pulse">
+                    <div class="flex gap-3">
+                        <div class="w-8 h-8 rounded-full bg-jenny flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <div class="bg-[#f1f5f9] p-4 rounded-2xl flex gap-1 items-center">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="chat-form" class="p-4 bg-white border-t border-slate-100 flex-shrink-0">
+                    <div class="relative flex items-center">
+                        <input
+                            id="user-input"
+                            type="text"
+                            placeholder="Type your response to Jenny..."
+                            autocomplete="off"
+                            class="w-full bg-slate-100 border-none rounded-xl py-4 pl-6 pr-14 text-sm focus:ring-2 focus:ring-jenny transition-all outline-none"
+                        />
+                        <button 
+                            type="submit"
+                            id="send-btn"
+                            class="absolute right-2 p-2 bg-jenny text-slate-800 rounded-lg hover:bg-[#a2cfda] disabled:opacity-50 transition-colors"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        </button>
+                    </div>
+                    <p class="text-[10px] text-center text-slate-400 mt-2 font-medium uppercase tracking-tighter">
+                        Focus on discovery • Avoid optical jargon
+                    </p>
+                </form>
+            </div>
+
+            <!-- Results View -->
+            <div id="view-results" class="hidden h-full overflow-y-auto p-10 animate-in zoom-in-95 duration-500">
+                <div class="text-center space-y-6">
+                    <div class="inline-block relative">
+                        <div class="w-32 h-32 rounded-full border-8 border-jenny flex items-center justify-center mx-auto">
+                            <span id="final-score" class="text-4xl font-black text-slate-800">0</span>
+                        </div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="#facc15" stroke="none" class="absolute -bottom-2 -right-2 bg-white rounded-full p-1"><path d="m12 15 3.5 3.5-1.5-6.5 4.5-4.5-6.5-1L12 1l-3 5.5-6.5 1 4.5 4.5-1.5 6.5L12 15z"/></svg>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-800">Consultation Complete!</h2>
+                        <p class="text-slate-500 text-sm mt-1">Review your pre-sale strategy</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4 text-left mt-8">
+                        <div class="bg-white rounded-xl border border-slate-100 p-5 shadow-sm">
+                            <h3 class="font-bold text-slate-800 mb-2 flex items-center justify-between">
+                                Coaching Feedback
+                                <span class="text-[10px] bg-blue-50 text-blue-600 px-2 py-1 rounded uppercase tracking-wider">Pre-Sale Analysis</span>
+                            </h3>
+                            <div id="feedback-content" class="space-y-4 text-sm text-slate-600">
+                                <!-- Dynamic feedback injected here -->
+                            </div>
+                        </div>
+
+                        <div class="bg-[#b5dee8]/10 rounded-xl p-5 border border-[#b5dee8]/20">
+                            <h4 class="font-bold text-slate-800 text-sm mb-2">The Bottom Line</h4>
+                            <p id="feedback-summary" class="text-sm text-slate-700 italic">"..."</p>
+                        </div>
+                    </div>
+
+                    <button onclick="resetToHome()" class="flex items-center gap-2 bg-slate-800 text-white font-bold py-4 px-10 rounded-xl transition-all shadow-md hover:bg-slate-700 mx-auto">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+                        New Customer Scenario
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const apiKey = "";
+        const MODEL_NAME = "gemini-2.5-flash-preview-09-2025";
+
+        const SCENARIOS = [
+            {
+                id: 'frames',
+                topic: 'Selecting Frames',
+                context: 'Jenny is browsing but doesn\'t know what looks good. She not sure what syle to choose.',
+                initialMessage: "Hi! I'm looking at your frames but I'm really nervous about picking the wrong ones. How do I know if they'll actually look good on me?"
+            },
+            {
+                id: 'lenses',
+                topic: 'Understanding Lens Options',
+                context: 'Jenny is on the lens selection page. She is confused by all of the lens options and doesn\'t want to spend a lot of money.',
+                initialMessage: "Hello, I've picked a frame, but now the lenses are so confusing. I wanted to try Zenni since my doctor was going to charge a fortune for new glasses. Can you help?"
+            }
+        ];
+
+        let state = {
+            view: 'intro',
+            scenario: null,
+            messages: [],
+            turnCount: 0,
+            isTyping: false
+        };
+
+        const turnIndicator = document.getElementById('turn-indicator');
+        const chatMessages = document.getElementById('chat-messages');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const chatForm = document.getElementById('chat-form');
+        const userInput = document.getElementById('user-input');
+        const scenarioTopic = document.getElementById('scenario-topic');
+
+        function startSimulation() {
+            state.scenario = SCENARIOS[Math.floor(Math.random() * SCENARIOS.length)];
+            state.messages = [{ role: 'assistant', content: state.scenario.initialMessage }];
+            state.turnCount = 0;
+            state.view = 'chat';
+            
+            scenarioTopic.innerText = state.scenario.topic;
+            switchView('chat');
+            updateTurnCount();
+            renderMessages();
+        }
+
+        function switchView(viewName) {
+            document.querySelectorAll('#main-content > div').forEach(div => div.classList.add('hidden'));
+            document.getElementById(`view-${viewName}`).classList.remove('hidden');
+            
+            if (viewName === 'chat') {
+                turnIndicator.classList.remove('hidden');
+            } else {
+                turnIndicator.classList.add('hidden');
+            }
+        }
+
+        function updateTurnCount() {
+            turnIndicator.innerText = `Turn ${state.turnCount}/6`;
+        }
+
+        function renderMessages() {
+            chatMessages.innerHTML = '';
+            state.messages.forEach(msg => {
+                const isUser = msg.role === 'user';
+                const div = document.createElement('div');
+                div.className = `flex ${isUser ? 'justify-end' : 'justify-start'}`;
+                
+                div.innerHTML = `
+                    <div class="flex gap-3 max-w-[85%] ${isUser ? 'flex-row-reverse' : ''}">
+                        <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center ${isUser ? 'bg-slate-200' : 'bg-jenny'}">
+                            ${isUser ? '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>' : '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'}
+                        </div>
+                        <div class="p-4 rounded-2xl text-sm leading-relaxed ${isUser ? 'bg-slate-800 text-white rounded-tr-none' : 'bg-[#f1f5f9] text-slate-800 rounded-tl-none border border-slate-200'}">
+                            ${msg.content}
+                        </div>
+                    </div>
+                `;
+                chatMessages.appendChild(div);
+            });
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function callGemini(contents, systemInstruction) {
+            let retries = 0;
+            const payload = {
+                contents,
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            while (retries < 5) {
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error('API Error');
+                    const data = await response.json();
+                    return data.candidates?.[0]?.content?.parts?.[0]?.text;
+                } catch (err) {
+                    retries++;
+                    await new Promise(r => setTimeout(r, Math.pow(2, retries) * 1000));
+                }
+            }
+            throw new Error("Connection lost. Please try again.");
+        }
+
+        async function handleMessageSubmit(e) {
+            e.preventDefault();
+            const text = userInput.value.trim();
+            if (!text || state.isTyping) return;
+
+            state.messages.push({ role: 'user', content: text });
+            userInput.value = '';
+            state.turnCount++;
+            updateTurnCount();
+            renderMessages();
+
+            state.isTyping = true;
+            typingIndicator.classList.remove('hidden');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            try {
+                const systemPrompt = `
+                    Your name is Jenny. You are a potential customer contacting support BEFORE placing an order for: ${state.scenario.topic}.
+                    PERSONALITY: Friendly but visibly nervous about making a mistake with your purchase.
+                    DYNAMIC BEHAVIOR:
+                    - OPEN-ENDED questions or high empathy -> OPEN UP (2-3 sentences about your lifestyle, like work habits or style preferences).
+                    - CLOSED-ENDED or technical/pushy questions -> SHUT DOWN (short, frustrated, "I don't know").
+                    GOAL: 
+                    - You want to feel guided toward a choice that fits your specific daily needs. If the agent asks open lifestyle questions and makes a clear, jargon-free recommendation that works for you, you become happy, satisfied, and ready to buy.
+                    - If the agent continues to interrogate you with close-ended questions, fails to listen, or pushes complex optical terms, you become extremely frustrated and unhelpful.
+                    CONSTRAINTS: 
+                    - Keep responses to 2-3 sentences max.
+                    - If you are fully satisfied with their recommendation and ready to buy, append "[SATISFIED]" to the very end of your response.
+                    - If you are completely shut down or frustrated with the lack of quality support, append "[FRUSTRATED]" to the very end of your response.
+                `;
+
+                const history = state.messages.map(m => ({
+                    role: m.role === 'assistant' ? 'model' : 'user',
+                    parts: [{ text: m.content }]
+                }));
+
+                let responseText = await callGemini(history, systemPrompt);
+                let isFinished = false;
+
+                const satisfiedRegex = /\[satisfied\]/i;
+                const frustratedRegex = /\[frustrated\]/i;
+
+                if (satisfiedRegex.test(responseText)) {
+                    isFinished = true;
+                    responseText = responseText.replace(satisfiedRegex, "").trim();
+                } else if (frustratedRegex.test(responseText)) {
+                    isFinished = true;
+                    responseText = responseText.replace(frustratedRegex, "").trim();
+                }
+
+                state.messages.push({ role: 'assistant', content: responseText });
+                renderMessages();
+
+                if (state.turnCount >= 6 || isFinished) {
+                    await finishSimulation();
+                }
+            } catch (err) {
+                const errorDiv = document.createElement('div');
+                errorDiv.className = "text-center text-red-500 text-xs p-2 bg-red-50 rounded-lg mx-6";
+                errorDiv.innerText = err.message;
+                chatMessages.appendChild(errorDiv);
+            } finally {
+                state.isTyping = false;
+                typingIndicator.classList.add('hidden');
+            }
+        }
+
+        async function finishSimulation() {
+            const evalPrompt = `
+                Act as an Optical Support Coach. Evaluate this PRE-SALE transcript between an Agent and Jenny.
+                TRANSCRIPT:
+                ${state.messages.map(m => `${m.role === 'user' ? 'Agent' : 'Jenny'}: ${m.content}`).join('\n')}
+                
+                SCORING CRITERIA (100 total):
+                - Empathy (25): Did they calm Jenny's nerves?
+                - Discovery (25): Did they ask open questions about her habits/lifestyle?
+                - Jargon (25): Did they avoid complex optical jargon? NOTE: Common consumer-friendly terms such as "single-vision", "progressive", "blue light", and "bifocals" are completely acceptable for customer-facing communication and must NOT be penalized as jargon. Only penalize highly complex or clinical jargon (e.g., "high-index polycarbonate", "chromatic aberration", "anti-reflective coating", "refractive index").
+                - Guidance (25): Did they make a clear recommendation based on what they learned?
+
+                OUTPUT FORMAT (JSON ONLY):
+                {
+                    "score": number,
+                    "empathyFeedback": "string",
+                    "discoveryFeedback": "string",
+                    "jargonFeedback": "string",
+                    "summary": "string"
+                }
+            `;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: evalPrompt }] }],
+                        generationConfig: { responseMimeType: "application/json" }
+                    })
+                });
+
+                const data = await response.json();
+                const evalData = JSON.parse(data.candidates[0].content.parts[0].text);
+                
+                document.getElementById('final-score').innerText = evalData.score;
+                document.getElementById('feedback-content').innerHTML = `
+                    <p class="bg-slate-50 p-3 rounded-lg"><strong class="text-slate-800 block mb-1">Empathy & Comfort:</strong> ${evalData.empathyFeedback}</p>
+                    <p class="bg-slate-50 p-3 rounded-lg"><strong class="text-slate-800 block mb-1">Lifestyle Discovery:</strong> ${evalData.discoveryFeedback}</p>
+                    <p class="bg-slate-50 p-3 rounded-lg"><strong class="text-slate-800 block mb-1">Clear Language:</strong> ${evalData.jargonFeedback}</p>
+                `;
+                document.getElementById('feedback-summary').innerText = evalData.summary;
+                
+                switchView('results');
+            } catch (err) {
+                document.getElementById('final-score').innerText = "---";
+                document.getElementById('feedback-summary').innerText = "Analysis unavailable, but you completed the pre-sale consultation!";
+                switchView('results');
+            }
+        }
+
+        function resetToHome() {
+            state.view = 'intro';
+            switchView('intro');
+        }
+
+        chatForm.addEventListener('submit', handleMessageSubmit);
+    </script>
+</body>
+</html>
